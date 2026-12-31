@@ -1,0 +1,12 @@
+{
+  "name": "incline-projectile-lab",
+  "version": "1.0.0",
+  "description": "Interactive simulation of projectile motion on an inclined plane, with live equations, for HSC/A-level physics students.",
+  "main": "src/physics.js",
+  "scripts": {
+    "test": "node --test",
+    "start": "npx --yes serve ."
+  },
+  "keywords": ["physics", "projectile", "inclined-plane", "education", "simulation", "HSC", "bangla"],
+  "license": "MIT"
+}

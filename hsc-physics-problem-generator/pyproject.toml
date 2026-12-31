@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "physgen"
+version = "1.0.0"
+description = "HSC physics problem generator with step-by-step solutions in English and Bengali."
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Md. Shoaib Alam Uchhash" }]
+requires-python = ">=3.9"
+dependencies = []
+keywords = ["physics", "education", "worksheet", "problem-generator", "HSC", "bangla"]
+
+[project.scripts]
+physgen = "physgen.cli:main"
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[tool.setuptools]
+packages = ["physgen"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

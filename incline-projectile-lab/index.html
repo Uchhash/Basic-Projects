@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Incline Projectile Lab</title>
+  <link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+  <header>
+    <div>
+      <h1 data-i18n="title">Incline Projectile Lab</h1>
+      <p class="sub" data-i18n="subtitle">Projectile motion on an inclined plane, with the maths working live</p>
+    </div>
+    <div class="header-controls">
+      <button id="langBtn" type="button" aria-label="Switch language">বাংলা</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="stage card">
+      <canvas id="scene" width="900" height="520" aria-label="Simulation of the projectile on the incline"></canvas>
+      <div class="playbar">
+        <button id="fireBtn" type="button" class="primary" data-i18n="fire">Fire</button>
+        <button id="resetBtn" type="button" data-i18n="reset">Reset</button>
+        <label class="inline"><input type="checkbox" id="showVectors" checked> <span data-i18n="showVectors">Velocity components</span></label>
+        <label class="inline"><input type="checkbox" id="showBest" checked> <span data-i18n="showBest">Best-angle path</span></label>
+        <label class="inline"><span data-i18n="speed">Playback</span>
+          <select id="playback">
+            <option value="0.25">0.25×</option>
+            <option value="0.5">0.5×</option>
+            <option value="1" selected>1×</option>
+            <option value="2">2×</option>
+          </select>
+        </label>
+        <span id="clock" class="clock">t = 0.00 s</span>
+      </div>
+    </section>
+
+    <section class="controls card">
+      <h2 data-i18n="inputs">Inputs</h2>
+      <div class="control">
+        <label for="u"><span data-i18n="u">Launch speed u</span> <output id="uOut"></output></label>
+        <input type="range" id="u" min="1" max="50" step="0.5" value="20">
+      </div>
+      <div class="control">
+        <label for="theta"><span data-i18n="theta">Angle above the incline θ</span> <output id="thetaOut"></output></label>
+        <input type="range" id="theta" min="1" max="89" step="0.5" value="35">
+      </div>
+      <div class="control">
+        <label for="alpha"><span data-i18n="alpha">Incline angle α</span> <output id="alphaOut"></output></label>
+        <input type="range" id="alpha" min="0" max="60" step="0.5" value="20">
+      </div>
+      <div class="control">
+        <label for="planet" data-i18n="gravity">Gravity g</label>
+        <select id="planet">
+          <option value="9.8" data-i18n="earth">Earth (9.8 m/s²)</option>
+          <option value="1.62" data-i18n="moon">Moon (1.62 m/s²)</option>
+          <option value="3.71" data-i18n="mars">Mars (3.71 m/s²)</option>
+          <option value="24.79" data-i18n="jupiter">Jupiter (24.79 m/s²)</option>
+        </select>
+      </div>
+      <div class="control">
+        <span class="label" data-i18n="direction">Fire</span>
+        <div class="seg" role="radiogroup">
+          <label><input type="radio" name="dir" value="up" checked> <span data-i18n="upSlope">Up the slope</span></label>
+          <label><input type="radio" name="dir" value="down"> <span data-i18n="downSlope">Down the slope</span></label>
+        </div>
+      </div>
+      <p id="warning" class="warning" hidden></p>
+    </section>
+
+    <section class="results card">
+      <h2 data-i18n="results">Results and working</h2>
+      <div id="results"></div>
+    </section>
+
+    <section class="graph card">
+      <h2 data-i18n="graphTitle">Range along the slope R vs launch angle θ</h2>
+      <canvas id="graph" width="520" height="280" aria-label="Graph of range against launch angle"></canvas>
+      <p class="hint" data-i18n="graphHint">The dot is your current angle. The peak is the best angle, θ = 45° ∓ α/2.</p>
+    </section>
+
+    <section class="challenge card">
+      <h2 data-i18n="challengeTitle">Challenge: hit the flag</h2>
+      <p data-i18n="challengeText">A flag is placed on the slope. Keep u, α and g as they are and find a launch angle θ that hits it (within 2% of the distance).</p>
+      <div class="playbar">
+        <button id="newChallenge" type="button" data-i18n="newChallenge">New flag</button>
+        <button id="showSolution" type="button" data-i18n="showSolution">Show the solution</button>
+      </div>
+      <p id="challengeStatus" class="status"></p>
+      <div id="solution" class="solution" hidden></div>
+    </section>
+
+    <section class="theory card">
+      <h2 data-i18n="theoryTitle">The idea in one picture</h2>
+      <div id="theory"></div>
+    </section>
+  </main>
+
+  <footer>
+    <span data-i18n="footer">Open source (MIT). All the maths lives in src/physics.js and is checked by tests.</span>
+  </footer>
+
+  <script src="src/physics.js"></script>
+  <script src="src/i18n.js"></script>
+  <script src="src/app.js"></script>
+</body>
+</html>

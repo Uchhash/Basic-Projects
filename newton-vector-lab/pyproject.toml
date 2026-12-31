@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "newtonlab"
+version = "1.0.0"
+description = "Vectors and Newton's laws for students: solvers that show every step of the working."
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Md. Shoaib Alam Uchhash" }]
+requires-python = ">=3.9"
+dependencies = []
+keywords = ["physics", "education", "vectors", "newton", "friction", "HSC"]
+
+[project.optional-dependencies]
+plots = ["matplotlib>=3.5"]
+notebooks = ["matplotlib>=3.5", "jupyter"]
+dev = ["pytest", "matplotlib>=3.5"]
+
+[tool.setuptools]
+packages = ["newtonlab"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
